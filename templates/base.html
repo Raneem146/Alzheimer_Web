@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Cerevia AI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="brain-logo">
+                <img src="{{ url_for('static', filename='images/brain2.png') }}"
+                     alt="Logo">
+            </div>
+
+            <h2>Cerevia <span>AI</span></h2>
+            <small>Intelligent Brain Analysis</small>
+
+        </div>
+
+        <nav class="navigation">
+
+            <a href="/" class="{{ 'active' if request.path == '/' else '' }}">
+                <span>⌂</span> Home
+            </a>
+
+            <a href="/dashboard" class="{{ 'active' if request.path == '/dashboard' else '' }}">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/analysis" class="{{ 'active' if request.path == '/analysis' else '' }}">
+                <span>⊕</span> New Analysis
+            </a>
+
+            <a href="/history" class="{{ 'active' if request.path == '/history' else '' }}">
+                <span>◷</span> History
+            </a>
+
+            <a href="/about-model" class="{{ 'active' if request.path == '/about-model' else '' }}">
+                <span>◎</span> About Model
+            </a>
+
+            <a href="/about-project" class="{{ 'active' if request.path == '/about-project' else '' }}">
+                <span>ⓘ</span> About Project
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="themeToggle" class="theme-toggle">
+                ☀ Light / Dark ☾
+            </button>
+
+            <small>Research Prototype</small>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <span>AI-Powered Alzheimer's MRI Classification</span>
+
+            <div class="model-status">
+                <span class="status-dot"></span>
+                Model Online
+            </div>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer>
+            Cerevia AI © 2026 | Graduation Project
+            <br>
+            Research prototype — Not a medical diagnosis.
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

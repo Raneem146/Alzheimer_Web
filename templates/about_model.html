@@ -1,0 +1,258 @@
+
+{% extends "base.html" %}
+
+{% block title %}Cerevia AI | About Model{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>About the Model</h1>
+    <p>Explore the deep learning technology behind Cerevia AI.</p>
+</div>
+
+<!-- Model Introduction -->
+
+<div class="model-intro">
+
+    <div class="model-intro-content">
+
+        <span class="hero-label">
+            DEEP LEARNING ARCHITECTURE
+        </span>
+
+        <h1>ResNet50</h1>
+
+        <h2>Residual Neural Network</h2>
+
+        <p>
+            Cerevia AI utilizes ResNet50, a deep convolutional
+            neural network architecture that uses residual
+            connections to support effective feature learning.
+        </p>
+
+        <p>
+            The model is designed to classify brain MRI images
+            into four Alzheimer's-related image categories.
+        </p>
+
+        <span class="model-tag">Deep Learning</span>
+        <span class="model-tag">CNN</span>
+        <span class="model-tag">TensorFlow</span>
+
+    </div>
+
+    <div class="model-intro-image">
+
+        <img src="{{ url_for('static', filename='images/brain.jpg') }}"
+             alt="Artificial Intelligence Brain">
+
+    </div>
+
+</div>
+
+<!-- Model Specifications -->
+
+<div class="model-specs">
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">▤</div>
+        <h2>50</h2>
+        <p>ResNet Backbone Depth</p>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">▧</div>
+        <h2>224 × 224</h2>
+        <p>Input Image Size</p>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">▦</div>
+        <h2>4</h2>
+        <p>Output Classes</p>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">◉</div>
+        <h2>RGB</h2>
+        <p>Input Color Channels</p>
+    </div>
+
+</div>
+
+<!-- Model Architecture -->
+
+<section class="model-section">
+
+    <h2>Model Architecture</h2>
+
+    <p>
+        The MRI image passes through several processing
+        stages before generating a classification result.
+    </p>
+
+    <div class="model-pipeline">
+
+        <div class="pipeline-step">
+            <span class="pipeline-number">01</span>
+            <div class="pipeline-icon">▧</div>
+            <h3>MRI Input</h3>
+            <p>Brain MRI image</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span class="pipeline-number">02</span>
+            <div class="pipeline-icon">⚙</div>
+            <h3>Preprocessing</h3>
+            <p>224 × 224 × 3</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span class="pipeline-number">03</span>
+            <div class="pipeline-icon">▦</div>
+            <h3>ResNet50</h3>
+            <p>Feature extraction</p>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <span class="pipeline-number">04</span>
+            <div class="pipeline-icon">◎</div>
+            <h3>Classification</h3>
+            <p>Four output classes</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Classification Categories -->
+
+<section class="model-section">
+
+    <h2>Classification Categories</h2>
+
+    <p>
+        The model classifies MRI images into four
+        dataset-defined categories.
+    </p>
+
+    <div class="classification-grid">
+
+        <div class="classification-card non-demented">
+            <span class="class-indicator"></span>
+            <h3>Non Demented</h3>
+            <p>
+                Images belonging to the non-demented
+                dataset category.
+            </p>
+        </div>
+
+        <div class="classification-card very-mild">
+            <span class="class-indicator"></span>
+            <h3>Very Mild Demented</h3>
+            <p>
+                Images belonging to the very mild
+                dementia dataset category.
+            </p>
+        </div>
+
+        <div class="classification-card mild">
+            <span class="class-indicator"></span>
+            <h3>Mild Demented</h3>
+            <p>
+                Images belonging to the mild
+                dementia dataset category.
+            </p>
+        </div>
+
+        <div class="classification-card moderate">
+            <span class="class-indicator"></span>
+            <h3>Moderate Demented</h3>
+            <p>
+                Images belonging to the moderate
+                dementia dataset category.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Model Performance -->
+
+<section class="model-section">
+
+    <h2>Model Performance</h2>
+
+    <p>
+        Evaluation metrics used to assess the
+        classification performance of the trained model.
+    </p>
+
+    <div class="performance-grid">
+
+        <div class="performance-card">
+            <h2>—</h2>
+            <h3>Accuracy</h3>
+            <p>Overall correct predictions</p>
+        </div>
+
+        <div class="performance-card">
+            <h2>—</h2>
+            <h3>Precision</h3>
+            <p>Reliability of positive predictions</p>
+        </div>
+
+        <div class="performance-card">
+            <h2>—</h2>
+            <h3>Recall</h3>
+            <p>Detection of actual positive cases</p>
+        </div>
+
+        <div class="performance-card">
+            <h2>—</h2>
+            <h3>F1-Score</h3>
+            <p>Balance of precision and recall</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Technologies -->
+
+<section class="model-section">
+
+    <h2>Technologies Used</h2>
+
+    <div class="technology-list">
+        <span>Python</span>
+        <span>TensorFlow</span>
+        <span>Keras</span>
+        <span>ResNet50</span>
+        <span>NumPy</span>
+        <span>Flask</span>
+    </div>
+
+</section>
+
+<div class="research-note">
+
+    <h3>Research Disclaimer</h3>
+
+    <p>
+        Cerevia AI is an academic research prototype.
+        Model predictions do not constitute a medical
+        diagnosis and must not replace professional
+        clinical assessment.
+    </p>
+
+</div>
+
+{% endblock %}

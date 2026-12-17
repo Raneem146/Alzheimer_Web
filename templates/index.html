@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Cerevia AI | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            ADVANCED DEEP LEARNING
+        </span>
+
+        <h1>
+            Welcome to
+            <br>
+            <span>Cerevia AI</span>
+        </h1>
+
+        <h2>
+            AI-Powered Alzheimer's MRI Classification
+        </h2>
+
+        <p>
+            Upload a brain MRI image and let our ResNet50
+            deep learning model classify Alzheimer's
+            disease-related image categories.
+        </p>
+
+        <a href="/analysis" class="primary-btn">
+            Get Started →
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="{{ url_for('static', filename='images/brain.jpg') }}"
+             alt="Artificial intelligence brain illustration">
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>ResNet50</h3>
+        <p>Deep Learning Model</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3>4 Classes</h3>
+        <p>MRI Image Classification</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">▣</div>
+        <h3>224 × 224</h3>
+        <p>Input Image Resolution</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>AI Analysis</h3>
+        <p>Automated Predictions</p>
+    </div>
+
+</section>
+
+<section class="research-note">
+
+    <strong>Research & Educational Use Only</strong>
+
+    <p>
+        Cerevia AI is a graduation research project.
+        It is not a substitute for professional medical diagnosis.
+    </p>
+
+</section>
+
+{% endblock %}

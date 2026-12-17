@@ -1,0 +1,654 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.history-heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.history-heading p {
+    color: var(--muted);
+}
+
+.history-new-btn {
+    background: linear-gradient(90deg, #006b91, #0098ac);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.history-new-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #0098ac40;
+}
+
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.history-stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.history-stat-icon {
+    width: 48px;
+    height: 48px;
+    background: #0098ac15;
+    color: var(--turquoise);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.history-stat-card h2 {
+    font-size: 28px;
+    margin: 20px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.history-stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.history-stat-card .latest-date {
+    font-size: 19px;
+}
+
+.history-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+}
+
+.history-panel h2 {
+    margin-bottom: 22px;
+}
+
+.history-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.history-search,
+.history-filter {
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.history-search {
+    flex: 1;
+    min-width: 180px;
+}
+
+.history-filter {
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.history-search:focus,
+.history-filter:focus {
+    border-color: var(--turquoise);
+}
+
+.history-table-wrapper {
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.history-table th {
+    background: var(--background);
+    color: var(--text);
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.history-table td {
+    padding: 18px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.history-table tbody tr:hover {
+    background: #0098ac08;
+}
+
+.history-image-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.history-thumbnail {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: #000;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.history-filename {
+    max-width: 170px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.history-category {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.history-category.non-demented {
+    background: #22c55e20;
+    color: #16a34a;
+}
+
+.history-category.very-mild-demented {
+    background: #eab30820;
+    color: #ca8a04;
+}
+
+.history-category.mild-demented {
+    background: #f9731620;
+    color: #f97316;
+}
+
+.history-category.moderate-demented {
+    background: #ef444420;
+    color: #ef4444;
+}
+
+.history-confidence {
+    color: var(--turquoise);
+    font-weight: bold;
+}
+
+.history-view-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #006b91, #0098ac);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.history-view-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 50px 20px !important;
+    color: var(--muted);
+}
+
+.history-empty-icon {
+    font-size: 45px;
+    color: var(--turquoise);
+    margin-bottom: 15px;
+}
+
+.history-record-count {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.history-note {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+
+    .history-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .history-search,
+    .history-filter {
+        width: 100%;
+    }
+
+    .history-panel {
+        padding: 15px;
+    }
+
+}
+
+</style>
+
+
+<!-- Page Heading -->
+
+<div class="history-heading">
+
+    <div>
+        <h1>Analysis History</h1>
+
+        <p>
+            View and manage your previous MRI analyses.
+        </p>
+    </div>
+
+    <a href="/analysis" class="history-new-btn">
+        + New Analysis
+    </a>
+
+</div>
+
+
+<!-- Statistics Cards -->
+
+<div class="history-stats">
+
+    <div class="history-stat-card">
+
+        <div class="history-stat-icon">
+            ▤
+        </div>
+
+        <h2>{{ total }}</h2>
+
+        <p>Total Analyses</p>
+
+    </div>
+
+
+    <div class="history-stat-card">
+
+        <div class="history-stat-icon">
+            ✓
+        </div>
+
+        <h2>{{ completed }}</h2>
+
+        <p>Completed Analyses</p>
+
+    </div>
+
+
+    <div class="history-stat-card">
+
+        <div class="history-stat-icon">
+            ◷
+        </div>
+
+        <h2 class="latest-date">
+            {{ latest }}
+        </h2>
+
+        <p>Latest Analysis</p>
+
+    </div>
+
+</div>
+
+
+<!-- Analysis History Table -->
+
+<div class="history-panel">
+
+    <h2>Previous Analyses</h2>
+
+
+    <!-- Search and Filter -->
+
+    <div class="history-filters">
+
+        <input
+            type="search"
+            id="historySearch"
+            class="history-search"
+            placeholder="Search analyses..."
+            aria-label="Search analyses"
+        >
+
+        <select
+            id="historyFilter"
+            class="history-filter"
+            aria-label="Filter by category"
+        >
+
+            <option value="">
+                All Categories
+            </option>
+
+            <option value="Non Demented">
+                Non Demented
+            </option>
+
+            <option value="Very Mild Demented">
+                Very Mild Demented
+            </option>
+
+            <option value="Mild Demented">
+                Mild Demented
+            </option>
+
+            <option value="Moderate Demented">
+                Moderate Demented
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- Table -->
+
+    <div class="history-table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+
+                <tr>
+                    <th>MRI Image</th>
+                    <th>Date</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody id="historyTableBody">
+
+                {% for analysis in analyses %}
+
+                <tr
+                    class="history-data-row"
+                    data-category="{{ analysis.prediction }}"
+                >
+
+                    <td>
+
+                        <div class="history-image-cell">
+
+                            <img
+                                src="{{ analysis.image_url }}"
+                                alt="MRI Image"
+                                class="history-thumbnail"
+                                loading="lazy"
+                            >
+
+                            <span class="history-filename">
+                                {{ analysis.filename }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        {{ analysis.created_at }}
+                    </td>
+
+
+                    <td>
+
+                        <span class="history-category {{ analysis.prediction | lower | replace(' ', '-') }}">
+
+                            {{ analysis.prediction }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="history-confidence">
+
+                            {{ analysis.confidence }}%
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('view_analysis', analysis_id=analysis.id) }}"
+                            class="history-view-btn"
+                        >
+
+                            View Results
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="5" class="history-empty">
+
+                        <div class="history-empty-icon">
+                            ◷
+                        </div>
+
+                        <h3>No analyses yet</h3>
+
+                        <p>
+                            Upload an MRI image to start your first analysis.
+                        </p>
+
+                        <a
+                            href="/analysis"
+                            class="history-new-btn"
+                        >
+                            Start Analysis
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+                <tr id="noSearchResults" hidden>
+
+                    <td colspan="5" class="history-empty">
+
+                        No matching analyses found.
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <p class="history-record-count">
+
+        Showing
+        <span id="visibleCount">{{ total }}</span>
+        of {{ total }} analyses
+
+    </p>
+
+</div>
+
+
+<!-- Research Disclaimer -->
+
+<div class="history-note">
+
+    <strong>Research & Educational Use Only</strong>
+
+    <br>
+
+    Stored analysis results are generated by an AI research
+    model and should not be considered a medical diagnosis.
+
+</div>
+
+
+<!-- Search and Filter Script -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput =
+        document.getElementById("historySearch");
+
+    const categoryFilter =
+        document.getElementById("historyFilter");
+
+    const rows =
+        document.querySelectorAll(".history-data-row");
+
+    const noResults =
+        document.getElementById("noSearchResults");
+
+    const visibleCount =
+        document.getElementById("visibleCount");
+
+
+    function filterAnalyses() {
+
+        const searchValue =
+            searchInput.value.toLowerCase().trim();
+
+        const selectedCategory =
+            categoryFilter.value;
+
+        let count = 0;
+
+
+        rows.forEach(function (row) {
+
+            const rowText =
+                row.textContent.toLowerCase();
+
+            const category =
+                row.dataset.category;
+
+            const matchesSearch =
+                rowText.includes(searchValue);
+
+            const matchesCategory =
+                selectedCategory === "" ||
+                category === selectedCategory;
+
+
+            if (matchesSearch && matchesCategory) {
+
+                row.style.display = "";
+
+                count++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        visibleCount.textContent = count;
+
+        noResults.hidden =
+            !(count === 0 && rows.length > 0);
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        filterAnalyses
+    );
+
+    categoryFilter.addEventListener(
+        "change",
+        filterAnalyses
+    );
+
+    filterAnalyses();
+
+});
+
+</script>
+
+{% endblock %}

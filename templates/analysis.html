@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Cerevia AI | New Analysis{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Upload MRI Image</h1>
+    <p>Upload a brain MRI image to start analysis.</p>
+</div>
+
+<form id="analysisForm"
+      action="/predict"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <div class="upload-layout">
+
+        <section class="upload-card">
+
+            <div id="dropZone" class="drop-zone">
+
+                <div class="upload-icon">☁</div>
+
+                <h3>Drag and drop your image here</h3>
+
+                <p>or</p>
+
+                <label for="imageInput" class="browse-btn">
+                    Browse Files
+                </label>
+
+                <input type="file"
+                       id="imageInput"
+                       name="file"
+                       accept=".jpg,.jpeg,.png"
+                       hidden
+                       required>
+
+                <p class="supported-formats">
+                    Supported formats: JPG, JPEG, PNG
+                </p>
+
+                <p id="fileName"></p>
+
+            </div>
+
+        </section>
+
+        <section class="preview-card">
+
+            <h3>Image Preview</h3>
+
+            <div class="preview-container">
+
+                <div id="previewPlaceholder">
+                    <span>▧</span>
+                    <p>No image selected</p>
+                </div>
+
+                <img id="imagePreview"
+                     alt="MRI Preview"
+                     hidden>
+
+            </div>
+
+            <button type="submit"
+                    id="analyzeBtn"
+                    class="analyze-btn"
+                    disabled>
+
+                ▶ Analyze Image
+
+            </button>
+
+        </section>
+
+    </div>
+
+</form>
+
+<div class="research-note">
+    <strong>Research & Educational Use Only</strong>
+    <p>
+        Model predictions are not a medical diagnosis.
+        Please use anonymized MRI images.
+    </p>
+</div>
+
+{% endblock %}
